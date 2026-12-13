@@ -1,0 +1,45 @@
+# --- Secretos y entorno local ---
+.env
+*.keystore
+*.jks
+key.properties
+
+# --- Guias personales de cada integrante (no se suben) ---
+_LEEME_*.md
+
+# --- Artefactos de compilacion ---
+dist/
+*.apk
+*.aab
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.db
+
+# --- Flutter / Dart ---
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.metadata
+mobile/android/
+mobile/ios/
+mobile/web/
+mobile/windows/
+mobile/linux/
+mobile/macos/
+
+# --- Evidencias: se suben solo las que el equipo decida (ver docs/pruebas.md) ---
+evidencias/*.tmp
+
+# --- IDE / SO ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

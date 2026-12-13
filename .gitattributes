@@ -1,0 +1,21 @@
+# Normaliza finales de linea en el repositorio (LF) y fija los que dependen de la plataforma.
+* text=auto eol=lf
+
+# Scripts de Windows: CRLF para PowerShell 5.1
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Scripts y archivos que se ejecutan dentro de contenedores Linux: siempre LF
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.apk binary
+*.zip binary
+*.pdf binary
