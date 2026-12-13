@@ -1,0 +1,27 @@
+name: campuslab
+description: "CampusLab - prestamo de equipos de laboratorio con funcionamiento offline first."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+
+# Versiones verificadas en pub.dev (dic. 2026). El caret (^) admite solo parches/menores compatibles.
+# Tras la primera compilacion se genera pubspec.lock con las versiones exactas.
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  sqflite: ^2.4.5
+  path: ^1.9.0
+  flutter_secure_storage: ^11.2.0
+  connectivity_plus: ^7.3.2
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
