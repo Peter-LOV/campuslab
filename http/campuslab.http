@@ -1,0 +1,77 @@
+### Coleccion de solicitudes CampusLab (extension "REST Client" de VS Code)
+### 1) Cambia @clave por el valor de SEED_PASSWORD de tu .env (no lo subas con la clave real)
+### 2) Ejecuta "login" y copia access_token / refresh_token en las variables
+
+@base = http://localhost:8000
+@clave = PON_AQUI_SEED_PASSWORD
+@token = PEGAR_ACCESS_TOKEN
+@refresh = PEGAR_REFRESH_TOKEN
+
+### Salud del servicio
+GET {{base}}/health
+
+### Login (estudiante1)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"username": "estudiante1", "password": "{{clave}}"}
+
+### Login invalido -> 401 CREDENCIALES_INVALIDAS
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"username": "estudiante1", "password": "incorrecta"}
+
+### Catalogo de equipos
+GET {{base}}/equipos
+Authorization: Bearer {{token}}
+
+### Sin token -> 401 NO_AUTORIZADO
+GET {{base}}/equipos
+
+### Detalle de equipo
+GET {{base}}/equipos/1
+Authorization: Bearer {{token}}
+
+### Mis solicitudes
+GET {{base}}/solicitudes
+Authorization: Bearer {{token}}
+
+### Crear solicitud (repite la misma peticion: devuelve 200 y el mismo id = idempotencia)
+POST {{base}}/solicitudes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 6f1c2d3e-0000-4000-8000-000000000001
+
+{"equipo_id": 1, "cantidad": 1, "motivo": "Practica de laboratorio"}
+
+### Sin Idempotency-Key -> 400 IDEMPOTENCY_KEY_REQUERIDA
+POST {{base}}/solicitudes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"equipo_id": 1, "cantidad": 1}
+
+### Cantidad invalida -> 422 VALIDACION
+POST {{base}}/solicitudes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 6f1c2d3e-0000-4000-8000-000000000002
+
+{"equipo_id": 1, "cantidad": 50}
+
+### Cancelar solicitud (cambia el id) -> 200; segunda vez -> 409 YA_CANCELADA
+PATCH {{base}}/solicitudes/1/cancelar
+Authorization: Bearer {{token}}
+
+### Refresh (rotacion: el refresh usado deja de servir)
+POST {{base}}/auth/refresh
+Content-Type: application/json
+
+{"refresh_token": "{{refresh}}"}
+
+### Logout (revoca el refresh)
+POST {{base}}/auth/logout
+Content-Type: application/json
+
+{"refresh_token": "{{refresh}}"}
