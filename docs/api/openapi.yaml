@@ -1,0 +1,226 @@
+openapi: 3.0.3
+info:
+  title: CampusLab API
+  version: 1.0.0
+  description: >
+    Contrato entre la app movil CampusLab y el backend. Todas las fechas son ISO 8601 en UTC.
+    Los errores siempre tienen la forma {"codigo": "...", "mensaje": "..."}.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Salud del servicio (usado por la app para distinguir "sin red" de "servidor caido")
+      responses:
+        "200":
+          description: Servicio y base de datos disponibles
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+        "503":
+          description: Base de datos no disponible
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/login:
+    post:
+      summary: Inicia sesion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+      responses:
+        "200":
+          description: Tokens emitidos
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+        "401":
+          description: Credenciales invalidas (codigo CREDENCIALES_INVALIDAS)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/refresh:
+    post:
+      summary: Rota el refresh token y emite un access token nuevo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "200":
+          description: Tokens nuevos
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+        "401":
+          description: Refresh token invalido, expirado o revocado (codigo REFRESH_INVALIDO)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /auth/logout:
+    post:
+      summary: Revoca el refresh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "204": { description: Revocado (tambien si ya lo estaba) }
+  /equipos:
+    get:
+      summary: Lista el catalogo de equipos
+      security: [{ bearer: [] }]
+      responses:
+        "200":
+          description: Lista de equipos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Equipo" }
+        "401": { description: No autorizado (codigo NO_AUTORIZADO) }
+  /equipos/{id}:
+    get:
+      summary: Detalle de un equipo
+      security: [{ bearer: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Equipo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Equipo" }
+        "404": { description: No existe (codigo NO_ENCONTRADO) }
+  /solicitudes:
+    get:
+      summary: Solicitudes de prestamo del usuario autenticado
+      security: [{ bearer: [] }]
+      responses:
+        "200":
+          description: Lista de solicitudes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Solicitud" }
+    post:
+      summary: Crea una solicitud de prestamo (idempotente por Idempotency-Key)
+      security: [{ bearer: [] }]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: UUID generado por la app. Reenviar la misma clave no crea duplicados.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NuevaSolicitud" }
+      responses:
+        "201":
+          description: Creada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Solicitud" }
+        "200":
+          description: Ya existia con esa Idempotency-Key (se devuelve la original)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Solicitud" }
+        "400": { description: Falta Idempotency-Key (codigo IDEMPOTENCY_KEY_REQUERIDA) }
+        "404": { description: Equipo no existe (codigo NO_ENCONTRADO) }
+        "409": { description: Stock insuficiente (codigo STOCK_INSUFICIENTE) }
+        "422": { description: Datos invalidos (codigo VALIDACION) }
+  /solicitudes/{id}/cancelar:
+    patch:
+      summary: Cancela una solicitud y devuelve el stock (solo en linea)
+      security: [{ bearer: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Solicitud cancelada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Solicitud" }
+        "404": { description: No existe o no es del usuario (codigo NO_ENCONTRADO) }
+        "409": { description: Ya estaba cancelada (codigo YA_CANCELADA) }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Error:
+      type: object
+      required: [codigo, mensaje]
+      properties:
+        codigo: { type: string }
+        mensaje: { type: string }
+    Health:
+      type: object
+      properties:
+        status: { type: string, example: ok }
+        servicio: { type: string, example: campuslab-api }
+        version: { type: string, example: 1.0.0 }
+        hora: { type: string, format: date-time }
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, minLength: 3, maxLength: 50 }
+        password: { type: string, minLength: 1, maxLength: 72 }
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: { type: string }
+    Usuario:
+      type: object
+      properties:
+        id: { type: integer }
+        username: { type: string }
+        nombre: { type: string }
+    TokenResponse:
+      type: object
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        token_type: { type: string, example: bearer }
+        expires_in: { type: integer, description: segundos de vida del access token }
+        usuario: { $ref: "#/components/schemas/Usuario" }
+    Equipo:
+      type: object
+      properties:
+        id: { type: integer }
+        codigo: { type: string, example: LAB-001 }
+        nombre: { type: string }
+        categoria: { type: string }
+        descripcion: { type: string }
+        laboratorio: { type: string }
+        stock_total: { type: integer }
+        stock_disponible: { type: integer }
+        actualizado_en: { type: string, format: date-time }
+    NuevaSolicitud:
+      type: object
+      required: [equipo_id, cantidad]
+      properties:
+        equipo_id: { type: integer }
+        cantidad: { type: integer, minimum: 1, maximum: 5 }
+        motivo: { type: string, maxLength: 200 }
+    Solicitud:
+      type: object
+      properties:
+        id: { type: integer }
+        idempotency_key: { type: string }
+        equipo_id: { type: integer }
+        equipo_nombre: { type: string }
+        cantidad: { type: integer }
+        motivo: { type: string }
+        estado: { type: string, enum: [REGISTRADA, CANCELADA] }
+        creado_en: { type: string, format: date-time }
+        actualizado_en: { type: string, format: date-time }
