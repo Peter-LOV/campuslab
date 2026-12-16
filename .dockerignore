@@ -1,0 +1,18 @@
+# Contexto de la compilacion de la APK (docker/apk/Dockerfile usa la raiz del repo)
+.git
+.github
+backend
+evidencias
+dist
+http
+scripts
+docs
+*.zip
+_LEEME_*.md
+.env
+mobile/build
+mobile/.dart_tool
+mobile/android
+mobile/ios
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies

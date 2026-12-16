@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HTTP sin cifrar permitido SOLO porque el backend de laboratorio corre en la red local
+  (IP del PC, sin dominio). Para un despliegue publico se usa HTTPS (perfil "tunel" del compose).
+  Limitacion documentada en README.md.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
