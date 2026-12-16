@@ -1,0 +1,51 @@
+name: release-apk
+
+# Compila la APK con el mismo Dockerfile que se usa en Windows y la publica en GitHub Releases
+# al subir un tag v* (git tag v1.0.0 ; git push origin v1.0.0).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pruebas de la app (analyze + test)
+        run: docker build -f docker/apk/Dockerfile --target test .
+
+      - name: Compilar APK
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL || 'http://10.0.2.2:8000' }}
+        run: docker build -f docker/apk/Dockerfile --target apk --build-arg "API_BASE_URL=${API_BASE_URL}" -t campuslab-apk .
+
+      - name: Extraer APK
+        run: |
+          id=$(docker create campuslab-apk)
+          docker cp "$id:/app/campuslab.apk" campuslab.apk
+          docker rm "$id"
+          sha256sum campuslab.apk > campuslab.apk.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campuslab-apk
+          path: |
+            campuslab.apk
+            campuslab.apk.sha256
+
+      - name: Publicar en GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" campuslab.apk campuslab.apk.sha256 --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" campuslab.apk campuslab.apk.sha256 \
+              --title "CampusLab $GITHUB_REF_NAME" --notes "APK de CampusLab. Instrucciones en README.md."
+          fi
