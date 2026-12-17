@@ -1,0 +1,358 @@
+﻿docker : #0 building with "desktop-linux" instance using docker 
+driver
+En C:\Users\USER\Documents\campuslab\scripts\test-mobile.ps1: 8 
+Carácter: 1
++ docker build --progress=plain --no-cache-filter test -f 
+docker/apk/Do ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g d 
+   ocker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.23kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for 
+ghcr.io/gmeligio/flutter-android:3.47.7
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 322B done
+#3 DONE 0.0s
+
+#4 [base 1/9] FROM ghcr.io/gmeligio/flutter-android:3.47.7@sha256:8
+7e288b42e81845d9f86ea37a42b6a793897214e01415dfc4e67dc17312190e9
+#4 resolve ghcr.io/gmeligio/flutter-android:3.47.7@sha256:87e288b42
+e81845d9f86ea37a42b6a793897214e01415dfc4e67dc17312190e9 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 47.72kB 0.1s done
+#5 DONE 0.1s
+
+#6 [base 3/9] WORKDIR /app
+#6 CACHED
+
+#7 [base 4/9] COPY --chown=flutter:flutter mobile/pubspec.yaml 
+mobile/analysis_options.yaml ./
+#7 CACHED
+
+#8 [base 2/9] RUN mkdir -p /app && chown flutter:flutter /app
+#8 CACHED
+
+#9 [base 5/9] RUN flutter pub get
+#9 CACHED
+
+#10 [base 6/9] COPY --chown=flutter:flutter mobile/ ./
+#10 DONE 0.1s
+
+#11 [base 7/9] RUN flutter create --platforms=android --org 
+ec.upse --project-name campuslab .  && rm -f test/widget_test.dart
+#11 0.601 + flutter create --platforms=android --org ec.upse 
+--project-name campuslab .
+#11 1.152 Recreating project ....
+#11 1.238   README.md (created)
+#11 1.258   .idea/workspace.xml (created)
+#11 1.262   .idea/libraries/Dart_SDK.xml (created)
+#11 1.266   .idea/libraries/KotlinJavaRuntime.xml (created)
+#11 1.271   .idea/modules.xml (created)
+#11 1.273   .idea/runConfigurations/main_dart.xml (created)
+#11 1.278   android/.gitignore (created)
+#11 1.280   android/gradle/wrapper/gradle-wrapper.properties 
+(created)
+#11 1.284   android/app/src/profile/AndroidManifest.xml (created)
+#11 1.289   android/app/src/main/AndroidManifest.xml (created)
+#11 1.292   android/app/src/main/res/mipmap-mdpi/ic_launcher.png 
+(created)
+#11 1.295   
+android/app/src/main/res/drawable-v21/launch_background.xml 
+(created)
+#11 1.298   
+android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png (created)
+#11 1.300   android/app/src/main/res/values-night/styles.xml 
+(created)
+#11 1.303   android/app/src/main/res/mipmap-xhdpi/ic_launcher.png 
+(created)
+#11 1.305   android/app/src/main/res/values/styles.xml (created)
+#11 1.308   android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png 
+(created)
+#11 1.311   android/app/src/main/res/mipmap-hdpi/ic_launcher.png 
+(created)
+#11 1.314   
+android/app/src/main/res/drawable/launch_background.xml (created)
+#11 1.317   android/app/src/debug/AndroidManifest.xml (created)
+#11 1.319   android/settings.gradle.kts (created)
+#11 1.323   android/gradle.properties (created)
+#11 1.325   android/build.gradle.kts (created)
+#11 1.328   android/app/build.gradle.kts (created)
+#11 1.332   
+android/app/src/main/kotlin/ec/upse/campuslab/MainActivity.kt 
+(created)
+#11 1.337   android/campuslab_android.iml (created)
+#11 1.340   campuslab.iml (created)
+#11 1.344   .gitignore (created)
+#11 1.347   test/widget_test.dart (created)
+#11 1.591 Resolving dependencies...
+#11 3.785 Downloading packages...
+#11 5.046 Got dependencies.
+#11 5.641 Wrote 32 files.
+#11 5.641 
+#11 5.641 All done!
+#11 5.644 You can find general documentation for Flutter at: 
+https://docs.flutter.dev/
+#11 5.644 Detailed API documentation is available at: 
+https://api.flutter.dev/
+#11 5.644 If you prefer video documentation, consider: 
+https://www.youtube.com/c/flutterdev
+#11 5.644 
+#11 5.644 In order to run your application, type:
+#11 5.644 
+#11 5.644   $ flutter run
+#11 5.644 
+#11 5.644 Your application code is in ./lib/main.dart.
+#11 5.644 
+#11 5.987 + rm -f test/widget_test.dart
+#11 DONE 6.0s
+
+#12 [base 8/9] COPY --chown=flutter:flutter 
+docker/apk/android-overlay/ ./android/
+#12 DONE 0.2s
+
+#13 [base 9/9] RUN M=android/app/src/main/AndroidManifest.xml  && 
+sed -i 's#<manifest 
+xmlns:android="http://schemas.android.com/apk/res/android">#&\n    
+<uses-permission android:name="android.permission.INTERNET"/>\n    
+<uses-permission 
+android:name="android.permission.ACCESS_NETWORK_STATE"/>#' "$M"  
+&& sed -i 's#<application#<application 
+android:networkSecurityConfig="@xml/network_security_config" 
+android:allowBackup="false"#' "$M"  && sed -i 
+'s#android:label="campuslab"#android:label="CampusLab"#' "$M"  && 
+grep -q 'android.permission.INTERNET' "$M"  && grep -q 
+'networkSecurityConfig' "$M"  && grep -q 'ec.upse.campuslab' 
+android/app/build.gradle*  && echo "AndroidManifest ajustado:" && 
+cat "$M"
+#13 0.391 + M=android/app/src/main/AndroidManifest.xml
+#13 0.391 + sed -i 's#<manifest 
+xmlns:android="http://schemas.android.com/apk/res/android">#&\n    
+<uses-permission android:name="android.permission.INTERNET"/>\n    
+<uses-permission 
+android:name="android.permission.ACCESS_NETWORK_STATE"/>#' 
+android/app/src/main/AndroidManifest.xml
+#13 0.401 + sed -i 's#<application#<application 
+android:networkSecurityConfig="@xml/network_security_config" 
+android:allowBackup="false"#' 
+android/app/src/main/AndroidManifest.xml
+#13 0.406 + sed -i 
+'s#android:label="campuslab"#android:label="CampusLab"#' 
+android/app/src/main/AndroidManifest.xml
+#13 0.411 + grep -q android.permission.INTERNET 
+android/app/src/main/AndroidManifest.xml
+#13 0.416 + grep -q networkSecurityConfig 
+android/app/src/main/AndroidManifest.xml
+#13 0.420 + grep -q ec.upse.campuslab android/app/build.gradle.kts
+#13 0.423 + echo 'AndroidManifest ajustado:'
+#13 0.423 + cat android/app/src/main/AndroidManifest.xml
+#13 0.423 AndroidManifest ajustado:
+#13 0.429 <manifest 
+xmlns:android="http://schemas.android.com/apk/res/android">
+#13 0.429     <uses-permission 
+android:name="android.permission.INTERNET"/>
+#13 0.429     <uses-permission 
+android:name="android.permission.ACCESS_NETWORK_STATE"/>
+#13 0.429     <application 
+android:networkSecurityConfig="@xml/network_security_config" 
+android:allowBackup="false"
+#13 0.429         android:label="CampusLab"
+#13 0.429         android:name="${applicationName}"
+#13 0.429         android:icon="@mipmap/ic_launcher">
+#13 0.429         <activity
+#13 0.429             android:name=".MainActivity"
+#13 0.429             android:exported="true"
+#13 0.429             android:launchMode="singleTop"
+#13 0.429             android:taskAffinity=""
+#13 0.429             android:theme="@style/LaunchTheme"
+#13 0.429             android:configChanges="orientation|keyboardHi
+dden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|
+fontScale|screenLayout|density|uiMode"
+#13 0.429             android:hardwareAccelerated="true"
+#13 0.429             android:windowSoftInputMode="adjustResize">
+#13 0.429             <!-- Specifies an Android theme to apply to 
+this Activity as soon as
+#13 0.429                  the Android process has started. This 
+theme is visible to the user
+#13 0.429                  while the Flutter UI initializes. After 
+that, this theme continues
+#13 0.429                  to determine the Window background 
+behind the Flutter UI. -->
+#13 0.429             <meta-data
+#13 0.429               
+android:name="io.flutter.embedding.android.NormalTheme"
+#13 0.429               android:resource="@style/NormalTheme"
+#13 0.429               />
+#13 0.429             <intent-filter>
+#13 0.429                 <action 
+android:name="android.intent.action.MAIN"/>
+#13 0.429                 <category 
+android:name="android.intent.category.LAUNCHER"/>
+#13 0.429             </intent-filter>
+#13 0.429         </activity>
+#13 0.429         <!-- Don't delete the meta-data below.
+#13 0.429              This is used by the Flutter tool to 
+generate GeneratedPluginRegistrant.java -->
+#13 0.429         <meta-data
+#13 0.429             android:name="flutterEmbedding"
+#13 0.429             android:value="2" />
+#13 0.429     </application>
+#13 0.429     <!-- Required to query activities that can process 
+text, see:
+#13 0.429          
+https://developer.android.com/training/package-visibility and
+#13 0.429          https://developer.android.com/reference/android/
+content/Intent#ACTION_PROCESS_TEXT.
+#13 0.429 
+#13 0.429          In particular, this is used by the Flutter 
+engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+#13 0.429     <queries>
+#13 0.429         <intent>
+#13 0.429             <action 
+android:name="android.intent.action.PROCESS_TEXT"/>
+#13 0.429             <data android:mimeType="text/plain"/>
+#13 0.429         </intent>
+#13 0.429     </queries>
+#13 0.429 </manifest>
+#13 DONE 0.5s
+
+#14 [test 1/1] RUN flutter analyze --no-fatal-infos && flutter test
+#14 0.378 + flutter analyze --no-fatal-infos
+#14 2.759 Analyzing app...                                         
+       
+#14 18.64 
+#14 18.65    info ÔÇó Unnecessary use of getter and setter to wrap 
+a field. Try removing the getter and setter and renaming the field 
+ÔÇó lib/core/session/session_store.dart:47:14 ÔÇó 
+unnecessary_getters_setters
+#14 18.65    info ÔÇó Unnecessary use of multiple underscores. Try 
+using '_' ÔÇó lib/presentation/screens/catalogo_screen.dart:76:47 
+ÔÇó unnecessary_underscores
+#14 18.65    info ÔÇó Unnecessary use of multiple underscores. Try 
+using '_' ÔÇó lib/presentation/screens/estado_screen.dart:68:33 
+ÔÇó unnecessary_underscores
+#14 18.65    info ÔÇó Unnecessary use of multiple underscores. Try 
+using '_' ÔÇó lib/presentation/screens/estado_screen.dart:111:42 
+ÔÇó unnecessary_underscores
+#14 18.65 
+#14 18.67 4 issues found. (ran in 15.9s)
+#14 18.67 + flutter test
+#14 22.95 00:00 +0: loading /app/test/data/repositories_test.dart
+#14 35.55 00:00 +0: /app/test/data/repositories_test.dart: 
+EquiposRepository refresca y guarda fecha de ultima actualizacion
+#14 35.59 CAMPUSLAB 05:10:28.922 [SYNC] equipos: solicitando al 
+servidor
+#14 35.60 CAMPUSLAB 05:10:28.936 [SYNC] equipos: 2 actualizados
+#14 35.61 00:00 +1: /app/test/data/repositories_test.dart: 
+EquiposRepository respeta el TTL y no pide al servidor de nuevo
+#14 35.61 CAMPUSLAB 05:10:28.955 [SYNC] equipos: solicitando al 
+servidor
+#14 35.61 CAMPUSLAB 05:10:28.956 [SYNC] equipos: 2 actualizados
+#14 35.61 CAMPUSLAB 05:10:28.957 [SYNC] equipos: cache reciente, 
+no se pide al servidor
+#14 35.61 CAMPUSLAB 05:10:28.958 [SYNC] equipos: solicitando al 
+servidor
+#14 35.62 CAMPUSLAB 05:10:28.958 [SYNC] equipos: 2 actualizados
+#14 35.62 00:00 +2: /app/test/data/repositories_test.dart: 
+EquiposRepository si el servidor falla la cache local queda 
+intacta (RNF08)
+#14 35.62 CAMPUSLAB 05:10:28.964 [SYNC] equipos: solicitando al 
+servidor
+#14 35.62 CAMPUSLAB 05:10:28.965 [SYNC] equipos: 2 actualizados
+#14 35.63 CAMPUSLAB 05:10:28.969 [SYNC] equipos: solicitando al 
+servidor
+#14 35.63 00:00 +3: /app/test/data/repositories_test.dart: 
+SolicitudesRepository en linea queda confirmada
+#14 35.64 CAMPUSLAB 05:10:28.982 [SYNC] solicitud confirmada por 
+el servidor id=1
+#14 35.65 00:00 +4: /app/test/data/repositories_test.dart: 
+SolicitudesRepository sin servidor queda EN_COLA, nunca confirmada 
+(RF11)
+#14 35.65 CAMPUSLAB 05:10:28.994 [SYNC] solicitud EN COLA 
+(sinRed); se enviara al reconectar
+#14 35.66 00:00 +5: /app/test/data/repositories_test.dart: 
+SolicitudesRepository al reconectar envia la cola con la misma 
+Idempotency-Key
+#14 35.66 CAMPUSLAB 05:10:29.005 [SYNC] solicitud EN COLA 
+(tiempoAgotado); se enviara al reconectar
+#14 35.67 CAMPUSLAB 05:10:29.008 [SYNC] pendiente enviada id=1 
+intentos=2
+#14 35.67 00:00 +6: /app/test/data/repositories_test.dart: 
+SolicitudesRepository rechazo del servidor marca RECHAZADA y no 
+reintenta
+#14 35.68 CAMPUSLAB 05:10:29.023 [SYNC] solicitud EN COLA 
+(sinRed); se enviara al reconectar
+#14 35.68 CAMPUSLAB 05:10:29.024 [SYNC] pendiente RECHAZADA: 
+STOCK_INSUFICIENTE
+#14 35.68 00:00 +7: /app/test/data/repositories_test.dart: 
+SolicitudesRepository cancelar sin servidor lanza error y no 
+cambia nada local
+#14 35.69 CAMPUSLAB 05:10:29.034 [SYNC] solicitud confirmada por 
+el servidor id=1
+#14 35.70 00:00 +8: /app/test/data/repositories_test.dart: uuid v4 
+con formato valido
+#14 36.51 00:00 +9: /app/test/remote/api_client_test.dart: mapea 
+409 con codigo del servidor
+#14 36.59 CAMPUSLAB 05:10:29.924 [NET] GET /equipos -> 409 (22 ms)
+#14 36.61 00:01 +10: /app/test/remote/api_client_test.dart: socket 
+cerrado con Internet = servidor no disponible; sin Internet = sin 
+red
+#14 36.62 CAMPUSLAB 05:10:29.962 [NET] GET /x -> sin conexion 
+(internet=true): Connection refused
+#14 36.63 CAMPUSLAB 05:10:29.970 [NET] GET /x -> sin conexion 
+(internet=false): Connection refused
+#14 36.63 00:01 +11: /app/test/remote/api_client_test.dart: 
+timeout finito
+#14 36.94 CAMPUSLAB 05:10:30.282 [NET] GET /x -> TIMEOUT (0s)
+#14 36.94 00:01 +12: /app/test/remote/api_client_test.dart: 401 
+renueva el token una vez y reintenta
+#14 36.95 CAMPUSLAB 05:10:30.289 [NET] GET /equipos -> 401 (1 ms)
+#14 36.95 CAMPUSLAB 05:10:30.292 [NET] POST /auth/refresh -> 200 
+(1 ms)
+#14 36.95 CAMPUSLAB 05:10:30.293 [AUTH] token renovado
+#14 36.95 CAMPUSLAB 05:10:30.295 [NET] GET /equipos -> 200 (0 ms)
+#14 36.95 00:01 +13: /app/test/remote/api_client_test.dart: 
+refresh rechazado = sesion expirada y tokens borrados
+#14 36.96 CAMPUSLAB 05:10:30.305 [NET] GET /equipos -> 401 (1 ms)
+#14 36.96 CAMPUSLAB 05:10:30.307 [NET] POST /auth/refresh -> 401 
+(1 ms)
+#14 36.97 00:01 +14: /app/test/remote/api_client_test.dart: JSON 
+con formato inesperado = respuestaInvalida
+#14 36.97 CAMPUSLAB 05:10:30.315 [NET] GET /equipos -> 200 (1 ms)
+#14 36.98 00:01 +15: /app/test/remote/api_client_test.dart: envia 
+Idempotency-Key al crear
+#14 36.99 CAMPUSLAB 05:10:30.327 [NET] POST /solicitudes -> 201 (1 
+ms)
+#14 37.01 00:01 +16: All tests passed!
+#14 DONE 37.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 4.9s done
+#15 exporting manifest sha256:2e4516636ed49d5686d2de47a13b0d770263a
+f76395f262fa7e61a60c9cdf74b 0.0s done
+#15 exporting config sha256:39fd6bfbc4d6da24b24f9e4a441f4dccf0b7677
+8d21bd160bacba65b54069dd3 0.0s done
+#15 exporting attestation manifest sha256:658939a3a09685a58f1e32e06
+c1e457397d963085dfb0fd823b4961129d3af3e 0.1s done
+#15 exporting manifest list sha256:86b2ff285a6f618f546ed5e3521b3c12
+8543cfe0729bb0464b53abe20471dc29
+#15 exporting manifest list sha256:86b2ff285a6f618f546ed5e3521b3c12
+8543cfe0729bb0464b53abe20471dc29 0.0s done
+#15 naming to moby-dangling@sha256:86b2ff285a6f618f546ed5e3521b3c12
+8543cfe0729bb0464b53abe20471dc29 done
+#15 unpacking to moby-dangling@sha256:86b2ff285a6f618f546ed5e3521b3
+c128543cfe0729bb0464b53abe20471dc29
+#15 unpacking to moby-dangling@sha256:86b2ff285a6f618f546ed5e3521b3
+c128543cfe0729bb0464b53abe20471dc29 1.3s done
+#15 DONE 6.4s
