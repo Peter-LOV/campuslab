@@ -1,0 +1,28 @@
+﻿00:00 +0: loading /app/test/data/repositories_test.dart
+00:00 +0: EquiposRepository refresca y guarda fecha de ultima actualizacion
+CAMPUSLAB 00:28:47.882 [SYNC] equipos: solicitando al servidor
+CAMPUSLAB 00:28:47.908 [SYNC] equipos: 2 actualizados
+00:00 +1: EquiposRepository respeta el TTL y no pide al servidor de nuevo
+CAMPUSLAB 00:28:47.936 [SYNC] equipos: solicitando al servidor
+CAMPUSLAB 00:28:47.937 [SYNC] equipos: 2 actualizados
+CAMPUSLAB 00:28:47.941 [SYNC] equipos: cache reciente, no se pide al servidor
+CAMPUSLAB 00:28:47.943 [SYNC] equipos: solicitando al servidor
+CAMPUSLAB 00:28:47.944 [SYNC] equipos: 2 actualizados
+00:00 +2: EquiposRepository si el servidor falla la cache local queda intacta (RNF08)
+CAMPUSLAB 00:28:47.959 [SYNC] equipos: solicitando al servidor
+CAMPUSLAB 00:28:47.961 [SYNC] equipos: 2 actualizados
+CAMPUSLAB 00:28:47.972 [SYNC] equipos: solicitando al servidor
+00:00 +3: SolicitudesRepository en linea queda confirmada
+CAMPUSLAB 00:28:47.997 [SYNC] solicitud confirmada por el servidor id=1
+00:00 +4: SolicitudesRepository sin servidor queda EN_COLA, nunca confirmada (RF11)
+CAMPUSLAB 00:28:48.010 [SYNC] solicitud EN COLA (sinRed); se enviara al reconectar
+00:00 +5: SolicitudesRepository al reconectar envia la cola con la misma Idempotency-Key
+CAMPUSLAB 00:28:48.018 [SYNC] solicitud EN COLA (tiempoAgotado); se enviara al reconectar
+CAMPUSLAB 00:28:48.021 [SYNC] pendiente enviada id=1 intentos=2
+00:00 +6: SolicitudesRepository rechazo del servidor marca RECHAZADA y no reintenta
+CAMPUSLAB 00:28:48.032 [SYNC] solicitud EN COLA (sinRed); se enviara al reconectar
+CAMPUSLAB 00:28:48.033 [SYNC] pendiente RECHAZADA: STOCK_INSUFICIENTE
+00:00 +7: SolicitudesRepository cancelar sin servidor lanza error y no cambia nada local
+CAMPUSLAB 00:28:48.040 [SYNC] solicitud confirmada por el servidor id=1
+00:00 +8: uuid v4 con formato valido
+00:00 +9: All tests passed!
