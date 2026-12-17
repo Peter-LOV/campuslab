@@ -1,0 +1,7 @@
+﻿--------- beginning of main
+12-17 02:16:07.274 23405 23432 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-17 02:16:07.577 23405 23405 I flutter : CAMPUSLAB 02:16:07.577 [DB] base local abierta (v1)
+12-17 02:16:07.681 23405 23405 I flutter : CAMPUSLAB 02:16:07.681 [AUTH] sesion restaurada localmente usuario=estudiante1
+12-17 02:16:07.684 23405 23405 I flutter : CAMPUSLAB 02:16:07.684 [DB] consulta local equipos: 8
+12-17 02:16:07.749 23405 23405 I flutter : CAMPUSLAB 02:16:07.749 [NET] estado de conexion: verificando -> sinRed
+12-17 02:16:07.750 23405 23405 I flutter : CAMPUSLAB 02:16:07.750 [NET] cambio de red: none

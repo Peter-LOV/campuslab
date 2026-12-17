@@ -6,8 +6,8 @@ Reto *Beyond the Browser* — Sistemas Distribuidos y Cloud Computing.
 
 | | |
 |---|---|
-| **Integrantes** | completar (A: Backend) · completar (B: Persistencia) · completar (C: Red y distribución) · completar (D: Interfaz e integración) |
-| **APK** | completar: enlace a GitHub Releases v1.0.0 |
+| **Integrantes** | Peter Leonardo Orrala Villon (A: Backend) · Skay Gisell Alvarado Rodriguez (B: Persistencia) · Amy Damaris Tomalá Silvestre (C: Red y distribución) · Ismael Jarek Anchundia Catuto (D: Interfaz e integración) |
+| **APK** | [Descargar campuslab.apk (v1.0.0)](https://github.com/Peter-LOV/campuslab/releases/download/v1.0.0/campuslab.apk) — [página del release](https://github.com/Peter-LOV/campuslab/releases/tag/v1.0.0) |
 | **Video** | completar: enlace público al video |
 | **Ruta tecnológica** | Ruta A — Flutter (Dart) |
 
@@ -78,11 +78,12 @@ Detalle de capas y decisiones: [`docs/arquitectura.md`](docs/arquitectura.md). C
   adb devices
   ```
 - PC y teléfono en la **misma red Wi-Fi** (perfil de red "Privada" en Windows).
+- En Xiaomi (HyperOS/MIUI), además de **Depuración USB**, activar **Instalar vía USB** en *Ajustes adicionales → Opciones de desarrollador* (requiere cuenta Xiaomi) y aceptar el aviso de instalación en el teléfono.
 
 ## 4. Puesta en marcha del backend
 
 ```powershell
-git clone https://github.com/completar/campuslab.git
+git clone https://github.com/Peter-LOV/campuslab.git
 cd campuslab
 Copy-Item .env.example .env
 notepad .env                       # cambia POSTGRES_PASSWORD, JWT_SECRET (32+ caracteres), SEED_PASSWORD, API_BASE_URL
@@ -107,7 +108,9 @@ HTTPS público opcional: `docker compose --profile tunel up -d tunel` y luego `d
 
 La primera compilación descarga ~2-3 GB y tarda 10-20 min. La URL del servidor compilada es solo el valor por defecto: se puede cambiar en la pantalla de login.
 
-**Release:** `git tag v1.0.0; git push origin v1.0.0` ejecuta `.github/workflows/release-apk.yml`, que compila y publica `campuslab.apk` en GitHub Releases. También se puede subir a mano la APK de `dist\` desde la web de GitHub (Releases → Draft a new release).
+**Release v1.0.0:** se publicó **a mano** en GitHub Releases con la APK de `dist\campuslab.apk` probada en un teléfono real (SHA256 `6DE0B9E25740B313634969B476CA7A42A59672DA7735227F8280EB0EC89D11C8`, servidor por defecto `http://192.168.100.108:8000`).
+
+El workflow `.github/workflows/release-apk.yml` (compila y publica al subir un tag `v*`) está **desactivado** en GitHub Actions: sin la variable de repositorio `API_BASE_URL` compila con `http://10.0.2.2:8000`, que solo sirve en un emulador, y reemplazaría la APK probada. Para reactivarlo: definir `API_BASE_URL` en *Settings → Secrets and variables → Actions → Variables* y pulsar *Enable workflow*.
 
 ## 6. Persistencia local
 
@@ -150,7 +153,7 @@ Observabilidad (RNF10): logs con etiquetas `[AUTH] [NET] [DB] [SYNC] [UI]` visib
 | `scripts\test-mobile.ps1` | `flutter analyze` + pruebas unitarias de repositorios y cliente HTTP |
 | `scripts\p01-...ps1` … `scripts\p10-...ps1` | Protocolo de supervivencia P01–P10 (guardan salida y capturas en `evidencias\`) |
 
-Resultados: [`docs/pruebas.md`](docs/pruebas.md) — completar con los resultados reales.
+Resultados: [`docs/pruebas.md`](docs/pruebas.md). Pruebas en teléfono real (Xiaomi Redmi Note 12 Pro, Android 14): `test-mobile` 16/16, P01, P03 y P04 superadas; evidencias en `evidencias\`.
 
 ## 10. Limitaciones conocidas
 
@@ -160,7 +163,10 @@ Resultados: [`docs/pruebas.md`](docs/pruebas.md) — completar con los resultado
 - Cerrar sesión con operaciones en cola las descarta (se advierte al usuario).
 - Conflictos: gana el servidor (stock); no hay edición concurrente de un mismo registro.
 - No se usa WebSocket ni notificaciones push.
-- completar: limitaciones encontradas en las pruebas reales.
+- La IP del backend (`192.168.100.108`) solo es válida en la red Wi-Fi del PC que lo ejecuta; desde otra red la app muestra "Servidor no disponible" (comportamiento correcto). Se cambia en el campo **Servidor** del login sin recompilar, o se usa el túnel HTTPS.
+- La APK se firma con una clave de depuración generada en cada compilación: una APK compilada en otro PC no se instala encima (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`); hay que desinstalar antes (`adb uninstall ec.upse.campuslab`).
+- En algunos teléfonos el modo avión no se puede activar por `adb`; el script P03 pide activarlo a mano y continúa.
+- completar: otras limitaciones encontradas en la sesión de pruebas P02, P05–P10.
 
 ## 11. Estructura
 
