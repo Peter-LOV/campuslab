@@ -8,7 +8,7 @@ Reto *Beyond the Browser* — Sistemas Distribuidos y Cloud Computing.
 |---|---|
 | **Integrantes** | Peter Leonardo Orrala Villon (A: Backend) · Skay Gisell Alvarado Rodriguez (B: Persistencia) · Amy Damaris Tomalá Silvestre (C: Red y distribución) · Ismael Jarek Anchundia Catuto (D: Interfaz e integración) |
 | **APK** | [Descargar campuslab.apk (v1.0.0)](https://github.com/Peter-LOV/campuslab/releases/download/v1.0.0/campuslab.apk) — [página del release](https://github.com/Peter-LOV/campuslab/releases/tag/v1.0.0) |
-| **Video** | completar: enlace público al video |
+| **Video** | https://drive.google.com/file/d/19gR0PnomfhXY3ES795xaYutM-to1h58I/view?usp=sharing |
 | **Ruta tecnológica** | Ruta A — Flutter (Dart) |
 
 ## 1. Tecnologías y justificación
