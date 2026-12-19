@@ -1,0 +1,15 @@
+P10 - 2026-12-18T22:27:19
+docker :  Container campuslab-db-1 Waiting 
+En C:\proyectos\campuslab\campuslab\scripts\p10-backend-restablecido.ps1: 12 
+Carácter: 1
++ docker compose start api 2>&1 | Tee-Object -FilePath $log -Append
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container campuslab-db-1 Waiting :S 
+   tring) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container campuslab-db-1 Healthy 
+ Container campuslab-api-1 Starting 
+ Container campuslab-api-1 Started 
+Backend disponible: campuslab-api 1.0.0 2026-12-19T03:27:23.698007Z
+capturas: evidencias\P10_20261218_222719.png, logcat: evidencias\P10_20261218_222719_logcat.txt

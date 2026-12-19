@@ -1,0 +1,2 @@
+﻿--------- beginning of main
+12-18 22:27:08.763 13716 13716 I flutter : CAMPUSLAB 22:27:08.763 [NET] estado de conexion: enLinea -> servidorNoDisponible

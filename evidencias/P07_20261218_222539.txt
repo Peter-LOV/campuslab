@@ -1,0 +1,29 @@
+P07 - 2026-12-18T22:25:39
+
+airplane_mode_on = 0
+
+12-18 22:25:41.991 13716 13716 I flutter : CAMPUSLAB 22:25:41.991 [NET] cambio de 
+red: wifi
+12-18 22:25:49.838 13716 13716 I flutter : CAMPUSLAB 22:25:49.838 [NET] estado de 
+conexion: sinRed -> enLinea
+12-18 22:25:49.839 13716 13716 I flutter : CAMPUSLAB 22:25:49.838 [SYNC] conexion 
+recuperada: sincronizando
+12-18 22:25:50.898 13716 13716 I flutter : CAMPUSLAB 22:25:50.897 [NET] POST 
+/solicitudes -> 201 (1041 ms)
+12-18 22:25:50.903 13716 13716 I flutter : CAMPUSLAB 22:25:50.903 [SYNC] 
+pendiente enviada id=2 intentos=2
+12-18 22:25:50.907 13716 13716 I flutter : CAMPUSLAB 22:25:50.907 [SYNC] equipos: 
+solicitando al servidor
+12-18 22:25:50.927 13716 13716 I flutter : CAMPUSLAB 22:25:50.927 [NET] GET 
+/equipos -> 200 (19 ms)
+12-18 22:25:50.935 13716 13716 I flutter : CAMPUSLAB 22:25:50.935 [SYNC] equipos: 
+8 actualizados
+12-18 22:25:50.962 13716 13716 I flutter : CAMPUSLAB 22:25:50.962 [NET] GET 
+/solicitudes -> 200 (23 ms)
+12-18 22:25:50.970 13716 13716 I flutter : CAMPUSLAB 22:25:50.970 [SYNC] 
+solicitudes: 2 actualizadas
+12-18 22:25:50.970 13716 13716 I flutter : CAMPUSLAB 22:25:50.970 [SYNC] 
+sincronizacion OK (enviadas=1, rechazadas=0)
+
+
+

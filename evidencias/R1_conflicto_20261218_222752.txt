@@ -1,0 +1,25 @@
+R1 - Conflicto por la ultima unidad - 2026-12-18T22:27:52 - Equipo: LAB-005
+--- Paso 1: se deja 1 unidad disponible ---
+UPDATE 1
+ codigo  |             nombre              | stock_disponible | stock_total 
+---------+---------------------------------+------------------+-------------
+ LAB-005 | Switch administrable 24 puertos |                1 |           3
+(1 row)
+
+--- Paso 2: estudiante2 (otro dispositivo) solicita la misma unidad ---
+estudiante2: HTTP 201 -> solicitud #3 REGISTRADA (se llevo la ultima unidad)
+--- Registro de la app (SYNC) ---
+
+--- Paso 3: estado final en PostgreSQL (stock_disponible nunca negativo) ---
+ codigo  | stock_disponible | stock_total | registradas 
+---------+------------------+-------------+-------------
+ LAB-005 |                0 |           3 |           1
+(1 row)
+
+--- Paso 4: stock restaurado ---
+UPDATE 1
+ codigo  | stock_disponible | stock_total 
+---------+------------------+-------------
+ LAB-005 |                3 |           3
+(1 row)
+

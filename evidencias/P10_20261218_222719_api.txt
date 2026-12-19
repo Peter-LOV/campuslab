@@ -1,0 +1,30 @@
+﻿api-1  | INFO:     172.20.0.1:44022 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.20.0.1:44016 - "GET /health HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:26:52.431+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /health -> 200 (2.9 ms)"}
+api-1  | INFO:     127.0.0.1:59250 - "GET /health HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:26:53.501+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /health -> 200 (3.8 ms)"}
+api-1  | INFO:     Shutting down
+api-1  | INFO:     Waiting for application shutdown.
+api-1  | INFO:     Application shutdown complete.
+api-1  | INFO:     Finished server process [1]
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | {"ts": "2026-12-19T03:27:23.450+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "api_iniciada version=1.0.0"}
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | {"ts": "2026-12-19T03:27:23.698+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /health -> 200 (11.6 ms)"}
+api-1  | INFO:     172.20.0.1:50546 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:39540 - "GET /health HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:27:27.053+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /health -> 200 (4.1 ms)"}
+api-1  | INFO:     172.20.0.1:34918 - "GET /equipos HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:27:28.915+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /equipos -> 200 (15.6 ms)"}
+api-1  | INFO:     172.20.0.1:34918 - "GET /solicitudes HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:27:28.960+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /solicitudes -> 200 (19.9 ms)"}
+api-1  | {"ts": "2026-12-19T03:27:37.081+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /equipos -> 200 (6.5 ms)"}
+api-1  | INFO:     172.20.0.1:40260 - "GET /equipos HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:51734 - "GET /health HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:27:37.423+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /health -> 200 (2.8 ms)"}
+api-1  | INFO:     172.20.0.1:40260 - "GET /solicitudes HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:27:38.821+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /solicitudes -> 200 (6.3 ms)"}
+api-1  | INFO:     172.20.0.1:40260 - "GET /health HTTP/1.1" 200 OK
+api-1  | {"ts": "2026-12-19T03:27:41.176+00:00", "nivel": "INFO", "origen": "campuslab.http", "msg": "GET /health -> 200 (4.9 ms)"}

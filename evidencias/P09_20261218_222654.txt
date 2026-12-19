@@ -1,0 +1,16 @@
+P09 - 2026-12-18T22:26:54
+docker :  Container campuslab-api-1 Stopping 
+En C:\proyectos\campuslab\campuslab\scripts\p09-backend-caido.ps1: 12 Carácter: 1
++ docker compose stop api 2>&1 | Tee-Object -FilePath $log -Append
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container campuslab-api-1 Stopping  
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container campuslab-api-1 Stopped 
+NAME             IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+campuslab-db-1   postgres:16-alpine   "docker-entrypoint.sÔÇª"   db        5 minutes ago   Up 5 minutes (healthy)   5432/tcp
+
+Internet: DISPONIBLE (google.com HTTP 200)
+Backend: NO disponible (esperado) -> La operación sobrepasó el tiempo de espera.
+capturas: evidencias\P09_20261218_222654.png, logcat: evidencias\P09_20261218_222654_logcat.txt

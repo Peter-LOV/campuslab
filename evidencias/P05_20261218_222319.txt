@@ -1,0 +1,4 @@
+P05 - 2026-12-18T22:23:19
+airplane_mode_on = 1
+Consultas locales registradas en logcat: 0
+capturas: evidencias\P05_20261218_222319_*.png
