@@ -1,0 +1,11 @@
+P06 - 2026-12-18T22:24:29
+
+12-18 22:24:45.626 13716 13716 I flutter : CAMPUSLAB 22:24:45.625 [UI] 
+cancelacion bloqueada: sin servidor
+12-18 22:25:17.721 13716 13716 I flutter : CAMPUSLAB 22:25:17.721 [SYNC] 
+solicitud EN COLA (sinRed); se enviara al reconectar
+12-18 22:25:17.726 13716 13716 I flutter : CAMPUSLAB 22:25:17.726 [DB] consulta 
+local equipos: 8
+
+
+
